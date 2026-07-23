@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Agenda Médica{% endblock %}
+
+{% block body %}
+<header class="topbar">
+  <div>
+    <span class="eyebrow">Agenda Médica</span>
+    <h1>Agendamentos</h1>
+  </div>
+  <form action="{{ url_for('logout') }}" method="post">
+    <button class="ghost-button" type="submit">Sair</button>
+  </form>
+</header>
+
+<main class="agenda-layout">
+  <section class="toolbar" aria-label="Busca de agendamentos">
+    <div>
+      <label for="search">Buscar por paciente, CPF ou médico</label>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Ex.: Ana, 123.456 ou Dra. Helena">
+        <button id="search-button" type="button">Buscar</button>
+        <button id="clear-button" class="ghost-button" type="button">Limpar</button>
+      </div>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="table-section">
+    <div id="appointments-table"></div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/tabulator-tables@6.2.1/dist/js/tabulator.min.js"></script>
+<script src="{{ url_for('static', filename='js/agenda.js') }}"></script>
+{% endblock %}
+

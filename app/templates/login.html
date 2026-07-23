@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar - Agenda Médica{% endblock %}
+
+{% block body %}
+<main class="login-shell">
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="brand-mark" aria-hidden="true">+</div>
+    <h1 id="login-title">Agenda Médica</h1>
+    <p class="muted">Acesse para consultar os agendamentos disponíveis.</p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" class="login-form">
+      <label for="identifier">Usuário ou e-mail</label>
+      <input
+        id="identifier"
+        name="identifier"
+        type="text"
+        autocomplete="username"
+        value="{{ identifier or '' }}"
+        required
+      >
+
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p class="test-user">Usuário de teste: <strong>teste</strong> | Senha: <strong>123456</strong></p>
+  </section>
+</main>
+{% endblock %}
+

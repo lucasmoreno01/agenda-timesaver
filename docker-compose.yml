@@ -1,0 +1,18 @@
+services:
+  agenda-medica:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-change-me}
+      DATABASE_PATH: /app/instance/agenda_medica.db
+      TEST_USER_USERNAME: ${TEST_USER_USERNAME:-teste}
+      TEST_USER_EMAIL: ${TEST_USER_EMAIL:-teste@timersaver.com.br}
+      TEST_USER_PASSWORD: ${TEST_USER_PASSWORD:-123456}
+      MOCK_API_MODE: ${MOCK_API_MODE:-ok}
+    volumes:
+      - agenda_data:/app/instance
+
+volumes:
+  agenda_data:
+
